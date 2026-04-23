@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cardápio Italiano</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Container do cardápio -->
+  <div id="cardapio-container" class="imagem-container">
+    <img src="cardapio.jpg" alt="Cardápio do Restaurante Italiano" class="cardapio-img" />
+    <div class="pedido-box">
+      <h2>Faça seu pedido escolhendo 1-10</h2>
+      <input type="number" id="numeroPedido" min="1" max="10" placeholder="Digite o número do pedido" />
+      <button onclick="adicionarPedido()">Adicionar Pedido</button>      
+      <button type="button" onClick="recarregarAPagina()">Atualizar!</button>
+      <div id="listaPedidos"></div>
+      <button onclick="finalizarPedido()">Finalizar Pedido!</button>
+      <div id="total"></div>
+    </div>
+  </div>
+
+  <!-- Container do formulário (inicialmente escondido) -->
+  <div id="formulario-container" class="formulario" style="display:none;">
+    <img src="formulario.jpg" alt="" class="fundo-formulario" />
+    <div class="pedido-box">
+      <h2>Finalize seu pedido</h2>
+      <form>
+        <input type="text" placeholder="Nome completo" required />
+        <input type="text" placeholder="Endereço de entrega" required />
+        <input type="text" placeholder="obs?" required />
+        <input type="text" placeholder="Número de celular" required />
+        <label>Forma de pagamento:</label>
+        <select required>
+          <option value="">Selecione</option>
+          <option value="pix">Pix</option>
+          <option value="cartao">Cartão</option>
+          <option value="especie">Espécie</option>
+        </select>
+
+        <p id="valorTotal"></p>
+
+        <button type="submit">Confirmar Pedido</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
